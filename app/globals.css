@@ -1,26 +1,196 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="midnight-gallery"] {
+  --paper: #07070C;
+  --paper-2: #111118;
+  --ink: #F5F5F7;
+  --ink-soft: #CFCFD9;
+  --muted: #9393A5;
+  --accent: #22D3EE;
+  --accent-2: #8B5CF6;
+  --accent-ink: #67E8F9;
+  --accent-soft: rgba(34, 211, 238, 0.14);
+  --hairline: rgba(245, 245, 247, 0.10);
+  --hairline-strong: rgba(245, 245, 247, 0.20);
+  --card-surface: rgba(16, 16, 24, 0.70);
+  --glass-surface: rgba(16, 16, 24, 0.56);
+  --nav-surface: rgba(9, 9, 15, 0.72);
+  --aurora-1: rgba(34, 211, 238, 0.34);
+  --aurora-2: rgba(139, 92, 246, 0.36);
+  --aurora-3: rgba(99, 102, 241, 0.30);
+  --aurora-4: rgba(56, 189, 248, 0.22);
+  --contact-bg: #0D0E15;
+  --contact-ink: #F5F5F7;
+  color-scheme: dark;
+}
+
+[data-theme="warm-editorial"] {
+  --paper: #FAF7F3;
+  --paper-2: #EFEAE2;
+  --ink: #101014;
+  --ink-soft: #32323A;
+  --muted: #5B5B67;
+  --accent: #0E7490;
+  --accent-2: #7C3AED;
+  --accent-ink: #0B5E75;
+  --accent-soft: rgba(14, 116, 144, 0.11);
+  --hairline: rgba(16, 16, 20, 0.09);
+  --hairline-strong: rgba(16, 16, 20, 0.18);
+  --card-surface: rgba(255, 255, 255, 0.76);
+  --glass-surface: rgba(255, 255, 255, 0.62);
+  --nav-surface: rgba(250, 247, 243, 0.78);
+  --aurora-1: rgba(255, 183, 144, 0.52);
+  --aurora-2: rgba(125, 211, 252, 0.44);
+  --aurora-3: rgba(251, 207, 232, 0.46);
+  --aurora-4: rgba(196, 181, 253, 0.34);
+  --contact-bg: #0E0F15;
+  --contact-ink: #F5F5F7;
+  color-scheme: light;
+}
+
+[data-theme="velvet-rose"] {
+  --paper: #FAF3EE;
+  --paper-2: #EDE3DC;
+  --ink: #191415;
+  --ink-soft: #3B3233;
+  --muted: #635657;
+  --accent: #C0563E;
+  --accent-2: #A855F7;
+  --accent-ink: #933D29;
+  --accent-soft: rgba(192, 86, 62, 0.12);
+  --hairline: rgba(25, 20, 21, 0.09);
+  --hairline-strong: rgba(25, 20, 21, 0.18);
+  --card-surface: rgba(255, 251, 248, 0.76);
+  --glass-surface: rgba(255, 250, 246, 0.62);
+  --nav-surface: rgba(250, 243, 238, 0.78);
+  --aurora-1: rgba(253, 186, 152, 0.52);
+  --aurora-2: rgba(249, 168, 212, 0.44);
+  --aurora-3: rgba(186, 230, 253, 0.38);
+  --aurora-4: rgba(216, 180, 254, 0.36);
+  --contact-bg: #140F11;
+  --contact-ink: #FAF3EE;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-card-surface: var(--card-surface);
+  --color-glass-surface: var(--glass-surface);
+  --color-nav-surface: var(--nav-surface);
+  --color-contact-bg: var(--contact-bg);
+  --color-contact-ink: var(--contact-ink);
+  --font-display: "Syne", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
+  background-color: var(--paper);
+  color: var(--ink);
+  transition: background-color 0.5s ease, color 0.35s ease;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.35s ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Syne", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.theme-transition {
+  transition:
+    background-color 0.45s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Soft Liquid Aurora Mesh Keyframes (GPU-composited) */
+@keyframes aurora-mesh-1 {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(8%, 7%, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(-6%, 11%, 0) scale(0.95);
+  }
+}
+
+@keyframes aurora-mesh-2 {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(-10%, -6%, 0) scale(1.14);
+  }
+  75% {
+    transform: translate3d(5%, -9%, 0) scale(0.92);
+  }
+}
+
+@keyframes aurora-mesh-3 {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(9%, -8%, 0) scale(1.16);
+  }
+}
+
+@keyframes aurora-mesh-4 {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-7%, 9%, 0) scale(1.1);
+  }
+}
+
+.animate-aurora-1 {
+  animation: aurora-mesh-1 20s ease-in-out infinite;
+}
+
+.animate-aurora-2 {
+  animation: aurora-mesh-2 24s ease-in-out infinite;
+}
+
+.animate-aurora-3 {
+  animation: aurora-mesh-3 28s ease-in-out infinite;
+}
+
+.animate-aurora-4 {
+  animation: aurora-mesh-4 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-1,
+  .animate-aurora-2,
+  .animate-aurora-3,
+  .animate-aurora-4 {
+    animation: none !important;
+  }
 }
