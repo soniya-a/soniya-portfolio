@@ -136,14 +136,13 @@ export function Hero() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative flex min-h-[84vh] items-center py-14 sm:py-20 lg:py-24 overflow-x-clip"
+      className="relative flex min-h-[calc(100svh-5rem)] items-center py-24 overflow-x-clip"
     >
-      <div className="mx-auto w-full max-w-5xl px-6">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+      <div className="w-full max-w-6xl mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_320px] lg:grid-cols-[minmax(0,1fr)_340px] items-center gap-10 lg:gap-16">
           {/* Left: Clean Bold Stylish Syne Typography */}
           <motion.div
             style={prefersReduced ? undefined : { y: copyY }}
-            className="min-w-0 lg:col-span-6 xl:col-span-7 space-y-6"
+            className="min-w-0 w-full space-y-6"
           >
             {/* Status Tag */}
             <motion.div
@@ -160,11 +159,11 @@ export function Hero() {
             </motion.div>
 
             {/* Interactive Up-and-Down Bouncing SONIYA J */}
-            <div className="space-y-2.5">
+            <div className="space-y-2.5 min-w-0">
               <h1
                 aria-label="SONIYA J"
                 style={{ perspective: 900 }}
-                className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.98] whitespace-nowrap text-[clamp(2.25rem,9.2vw,4.15rem)] sm:text-[clamp(3.25rem,7.2vw,4.6rem)] lg:text-[clamp(3.05rem,4.7vw,4.85rem)]"
+                className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[1.02] text-[clamp(2.6rem,5vw,4.5rem)]"
               >
                 {DISPLAY_CHARS.map((ch, idx) => (
                   <BouncingLetter
@@ -206,7 +205,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.24, ease: EDITORIAL_EASE }}
-              className="max-w-lg font-sans text-base sm:text-lg leading-[1.65] text-ink-soft"
+              className="max-w-xl font-sans text-base sm:text-lg leading-[1.65] text-ink-soft"
             >
               I build intelligent systems across WebXR, Carnatic audio DSP,
               computer vision, and Raspberry Pi edge hardware.
@@ -266,96 +265,94 @@ export function Hero() {
           {/* Right: Compact Unrotated Portrait Frame with Theme-Adaptive Outer L-Brackets */}
           <motion.div
             style={prefersReduced ? undefined : { y: portraitY }}
-            className="lg:col-span-6 xl:col-span-5 flex flex-col items-center lg:items-end"
+            className="relative w-full max-w-[300px] md:max-w-[320px] lg:max-w-[340px] justify-self-center md:justify-self-end flex flex-col items-center p-3"
           >
-            <div className="flex flex-col items-center">
-              <div className="group relative w-[290px] sm:w-[320px]">
-                {/* Minimalist Outer Corner L-Bracket Ticks (10px outside frame, shift outward 3px on hover) */}
-                <span
-                  aria-hidden="true"
-                  style={{
-                    borderColor: "var(--accent)",
-                    boxShadow: "0 0 10px var(--accent-soft)",
-                  }}
-                  className="pointer-events-none absolute -top-[10px] -left-[10px] h-[15px] w-[15px] rounded-tl-[2px] border-t-[1.5px] border-l-[1.5px] opacity-70 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-[3px] group-hover:-translate-y-[3px] group-hover:opacity-100"
-                />
-                <span
-                  aria-hidden="true"
-                  style={{
-                    borderColor: "var(--accent)",
-                    boxShadow: "0 0 10px var(--accent-soft)",
-                  }}
-                  className="pointer-events-none absolute -top-[10px] -right-[10px] h-[15px] w-[15px] rounded-tr-[2px] border-t-[1.5px] border-r-[1.5px] opacity-70 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px] group-hover:-translate-y-[3px] group-hover:opacity-100"
-                />
-                <span
-                  aria-hidden="true"
-                  style={{
-                    borderColor: "var(--accent)",
-                    boxShadow: "0 0 10px var(--accent-soft)",
-                  }}
-                  className="pointer-events-none absolute -bottom-[10px] -left-[10px] h-[15px] w-[15px] rounded-bl-[2px] border-b-[1.5px] border-l-[1.5px] opacity-70 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-[3px] group-hover:translate-y-[3px] group-hover:opacity-100"
-                />
-                <span
-                  aria-hidden="true"
-                  style={{
-                    borderColor: "var(--accent)",
-                    boxShadow: "0 0 10px var(--accent-soft)",
-                  }}
-                  className="pointer-events-none absolute -bottom-[10px] -right-[10px] h-[15px] w-[15px] rounded-br-[2px] border-b-[1.5px] border-r-[1.5px] opacity-70 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px] group-hover:translate-y-[3px] group-hover:opacity-100"
-                />
+            <div className="group relative w-full">
+              {/* Minimalist Outer Corner L-Bracket Ticks (10px outside frame, shift outward 3px on hover) */}
+              <span
+                aria-hidden="true"
+                style={{
+                  borderColor: "var(--accent)",
+                  boxShadow: "0 0 10px var(--accent-soft)",
+                }}
+                className="pointer-events-none absolute -top-[10px] -left-[10px] h-[15px] w-[15px] rounded-tl-[2px] border-t-[1.5px] border-l-[1.5px] opacity-70 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-[3px] group-hover:-translate-y-[3px] group-hover:opacity-100"
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  borderColor: "var(--accent)",
+                  boxShadow: "0 0 10px var(--accent-soft)",
+                }}
+                className="pointer-events-none absolute -top-[10px] -right-[10px] h-[15px] w-[15px] rounded-tr-[2px] border-t-[1.5px] border-r-[1.5px] opacity-70 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px] group-hover:-translate-y-[3px] group-hover:opacity-100"
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  borderColor: "var(--accent)",
+                  boxShadow: "0 0 10px var(--accent-soft)",
+                }}
+                className="pointer-events-none absolute -bottom-[10px] -left-[10px] h-[15px] w-[15px] rounded-bl-[2px] border-b-[1.5px] border-l-[1.5px] opacity-70 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-[3px] group-hover:translate-y-[3px] group-hover:opacity-100"
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  borderColor: "var(--accent)",
+                  boxShadow: "0 0 10px var(--accent-soft)",
+                }}
+                className="pointer-events-none absolute -bottom-[10px] -right-[10px] h-[15px] w-[15px] rounded-br-[2px] border-b-[1.5px] border-r-[1.5px] opacity-70 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px] group-hover:translate-y-[3px] group-hover:opacity-100"
+              />
 
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.96, y: 18 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  whileHover={prefersReduced ? undefined : { scale: 1.015, y: -3 }}
-                  transition={{
-                    opacity: { duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] },
-                    y: { type: "spring", stiffness: 280, damping: 24 },
-                    scale: { type: "spring", stiffness: 280, damping: 24 },
-                  }}
-                  className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.8rem] bg-paper-2 shadow-[0_24px_60px_-18px_rgba(24,20,18,0.18)]"
-                >
-                  {!portraitFailed ? (
-                    <Image
-                      src={profileConfig.portraitUrl}
-                      alt="Portrait of Soniya J"
-                      fill
-                      priority
-                      sizes="(max-width: 640px) 290px, 320px"
-                      onError={() => setPortraitFailed(true)}
-                      style={
-                        isWarmTheme
-                          ? {
-                              filter:
-                                "sepia(0.07) saturate(1.03) brightness(1.02) contrast(0.99)",
-                            }
-                          : undefined
-                      }
-                      className="object-cover object-top"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center font-display text-4xl font-extrabold text-ink">
-                      SJ
-                    </div>
-                  )}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 18 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{
+                  opacity: { duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] },
+                  y: { type: "spring", stiffness: 280, damping: 24 },
+                  scale: { type: "spring", stiffness: 280, damping: 24 },
+                }}
+                className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.8rem] bg-paper-2 shadow-[0_24px_60px_-18px_rgba(24,20,18,0.18)]"
+              >
+                {!portraitFailed ? (
+                  <Image
+                    src={profileConfig.portraitUrl}
+                    alt="Portrait of Soniya J"
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 300px, (max-width: 1024px) 320px, 340px"
+                    onError={() => setPortraitFailed(true)}
+                    style={
+                      isWarmTheme
+                        ? {
+                            filter:
+                              "sepia(0.07) saturate(1.03) brightness(1.02) contrast(0.99)",
+                          }
+                        : undefined
+                    }
+                    className={`object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      prefersReduced ? "" : "group-hover:scale-[1.015]"
+                    }`}
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center font-display text-4xl font-extrabold text-ink">
+                    SJ
+                  </div>
+                )}
 
-                  {/* Very subtle warm veil on light themes so grey backdrop blends gently with cream */}
-                  {isWarmTheme && (
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 mix-blend-multiply"
-                      style={{ backgroundColor: "rgba(248, 240, 228, 0.14)" }}
-                    />
-                  )}
-                </motion.div>
-              </div>
-
-              <p className="mt-6 text-center font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-muted whitespace-nowrap">
-                B.E. ECE · MIT Mysore · 2027
-              </p>
+                {/* Very subtle warm veil on light themes so grey backdrop blends gently with cream */}
+                {isWarmTheme && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 mix-blend-multiply"
+                    style={{ backgroundColor: "rgba(248, 240, 228, 0.14)" }}
+                  />
+                )}
+              </motion.div>
             </div>
+
+            <p className="mt-6 text-center font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-muted whitespace-nowrap">
+              B.E. ECE · MIT Mysore · 2027
+            </p>
           </motion.div>
-        </div>
       </div>
     </section>
   );
