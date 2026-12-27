@@ -136,9 +136,9 @@ export function Hero() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative flex min-h-[calc(100svh-5rem)] items-center py-24 overflow-x-clip"
+      className="relative w-full flex min-h-[calc(100svh-5rem)] items-center py-24 overflow-x-clip"
     >
-      <div className="w-full max-w-6xl mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_320px] lg:grid-cols-[minmax(0,1fr)_340px] items-center gap-10 lg:gap-16">
+      <div className="w-full max-w-[1160px] mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] items-center gap-12 lg:gap-20">
           {/* Left: Clean Bold Stylish Syne Typography */}
           <motion.div
             style={prefersReduced ? undefined : { y: copyY }}
@@ -149,10 +149,10 @@ export function Hero() {
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-              className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-muted"
+              className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-muted md:whitespace-nowrap"
             >
               <span
-                className="h-2 w-2 rounded-full animate-pulse"
+                className="h-2 w-2 shrink-0 rounded-full animate-pulse"
                 style={{ backgroundColor: "var(--accent)" }}
               />
               <span>Open · 2027 AI &amp; Software Roles</span>
@@ -163,7 +163,7 @@ export function Hero() {
               <h1
                 aria-label="SONIYA J"
                 style={{ perspective: 900 }}
-                className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[1.02] text-[clamp(2.6rem,5vw,4.5rem)]"
+                className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[1.02] whitespace-nowrap text-[clamp(2.4rem,4.6vw,4.6rem)]"
               >
                 {DISPLAY_CHARS.map((ch, idx) => (
                   <BouncingLetter
@@ -194,7 +194,7 @@ export function Hero() {
                   </AnimatePresence>
                 </div>
 
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted md:whitespace-nowrap">
                   [ Hover / click letters to bounce ]
                 </span>
               </div>
@@ -265,7 +265,7 @@ export function Hero() {
           {/* Right: Compact Unrotated Portrait Frame with Theme-Adaptive Outer L-Brackets */}
           <motion.div
             style={prefersReduced ? undefined : { y: portraitY }}
-            className="relative w-full max-w-[300px] md:max-w-[320px] lg:max-w-[340px] justify-self-center md:justify-self-end flex flex-col items-center p-3"
+            className="relative w-full max-w-[330px] lg:max-w-[360px] justify-self-center md:justify-self-end flex flex-col items-center p-3"
           >
             <div className="group relative w-full">
               {/* Minimalist Outer Corner L-Bracket Ticks (10px outside frame, shift outward 3px on hover) */}
@@ -318,7 +318,7 @@ export function Hero() {
                     alt="Portrait of Soniya J"
                     fill
                     priority
-                    sizes="(max-width: 768px) 300px, (max-width: 1024px) 320px, 340px"
+                    sizes="(max-width: 1024px) 330px, 360px"
                     onError={() => setPortraitFailed(true)}
                     style={
                       isWarmTheme
